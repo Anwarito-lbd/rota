@@ -32,6 +32,7 @@ function FollowButton({ memberId }: { memberId: string }) {
   const on = social.isFollowing(memberId);
   return (
     <PressScale
+      hitSlop={{ top: 5, bottom: 5 }}
       haptic="light"
       onPress={() => social.toggleFollow(memberId)}
       style={{ paddingHorizontal: 16, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.surf2 : c.accent }}

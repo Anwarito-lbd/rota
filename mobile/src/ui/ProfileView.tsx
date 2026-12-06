@@ -108,6 +108,7 @@ export function ProfileView({ memberId, onMenu, onBack }: { memberId: string | n
 
   const button = (label: string, onPress: () => void, primary = false) => (
     <PressScale
+      hitSlop={{ top: 4, bottom: 4 }}
       haptic="light"
       onPress={onPress}
       style={{
@@ -134,7 +135,7 @@ export function ProfileView({ memberId, onMenu, onBack }: { memberId: string | n
       {/* Top bar */}
       <View style={{ height: 48, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, gap: 6 }}>
         {onBack ? (
-          <PressScale onPress={onBack} accessibilityLabel={t('common.back')} style={{ width: 40, height: 40, justifyContent: 'center' }}>
+          <PressScale hitSlop={2} onPress={onBack} accessibilityLabel={t('common.back')} style={{ width: 40, height: 40, justifyContent: 'center' }}>
             <ChevronLeft color={c.ink} />
           </PressScale>
         ) : null}
@@ -147,11 +148,11 @@ export function ProfileView({ memberId, onMenu, onBack }: { memberId: string | n
         </View>
         {me ? (
           <>
-            <PressScale onPress={() => set({ screen: 'camera' })} accessibilityLabel={t('create.title')} style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
+            <PressScale hitSlop={2} onPress={() => set({ screen: 'camera' })} accessibilityLabel={t('create.title')} style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
               <PlusIcon size={24} color={c.ink} />
             </PressScale>
             {onMenu ? (
-              <PressScale onPress={onMenu} accessibilityLabel={t('settings.title')} style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
+              <PressScale hitSlop={2} onPress={onMenu} accessibilityLabel={t('settings.title')} style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
                 <MenuIcon size={24} color={c.ink} />
               </PressScale>
             ) : null}
@@ -266,6 +267,7 @@ export function ProfileView({ memberId, onMenu, onBack }: { memberId: string | n
               </View>
               {memberId ? <MessageButton memberId={memberId} compact label={t('profile.message')} style={{ flex: 1 }} /> : null}
               <PressScale
+                hitSlop={4}
                 onPress={shareProfile}
                 accessibilityLabel={t('profile.share')}
                 style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: c.surf2, alignItems: 'center', justifyContent: 'center' }}

@@ -224,7 +224,7 @@ const fr = {
   'claim.yourAnswer': 'Votre réponse',
   'claim.answerPlaceholder': 'Votre version des faits, pour Rota.',
   'common.close': 'Fermer',
-  'list.publishedReview': 'Nous vérifions que les photos et la vidéo montrent bien la pièce. Elle apparaît dans le feed dès que c’est fait — en général en moins d’une minute.',
+  'list.publishedReview': 'Nous vérifions que les photos et la vidéo montrent bien la pièce. Elle apparaît dans le feed dès que c’est fait, en général en moins d’une minute.',
   'list.seeCloset': 'Voir dans mon dressing',
   'moderation.state.pending': 'En vérification',
   'moderation.state.public': 'Dans le feed',
@@ -232,7 +232,7 @@ const fr = {
   'moderation.state.blocked': 'Retirée',
   'moderation.pendingHelp': 'Nous vérifions que les photos et la vidéo montrent bien la pièce. Cela prend en général moins d’une minute.',
   'moderation.reason.off_topic': 'Le feed est réservé aux vêtements et accessoires, et ici on ne voit pas clairement la pièce que vous louez. Elle reste visible sur votre profil.',
-  'moderation.reason.synthetic_suspected': 'Ce contenu ressemble à une image générée ou fortement retouchée. Montrez la vraie pièce, filmée par vous — idéalement avec l’appareil photo de Rota. Une personne de Rota va vérifier.',
+  'moderation.reason.synthetic_suspected': 'Ce contenu ressemble à une image générée ou fortement retouchée. Montrez la vraie pièce, filmée par vous, idéalement avec l’appareil photo de Rota. Une personne de Rota va vérifier.',
   'moderation.reason.not_original': 'On dirait une capture d’écran ou une photo de catalogue. Montrez la pièce que vous possédez, photographiée par vous.',
   'moderation.reason.duplicate': 'Ce fichier apparaît déjà sur l’annonce d’un autre membre. Une personne de Rota va vérifier.',
   'moderation.reason.unsafe': 'Ce contenu ne respecte pas les règles de la communauté. Une personne de Rota va le vérifier.',
@@ -242,7 +242,7 @@ const fr = {
   'moderation.reason.other': 'Cette annonce n’apparaît pas dans le feed.',
   'moderation.appeal': 'Contester cette décision',
   'moderation.appealTitle': 'Contester',
-  'moderation.appealHelp': 'Expliquez ce que montre votre annonce. Une personne de Rota — pas un algorithme — relit chaque contestation.',
+  'moderation.appealHelp': 'Expliquez ce que montre votre annonce. Une personne de Rota, pas un algorithme, relit chaque contestation.',
   'moderation.appealLabel': 'Votre message',
   'moderation.appealPlaceholder': 'Ex. : c’est ma robe, filmée chez moi avec mon téléphone.',
   'moderation.appealSend': 'Envoyer',
@@ -644,7 +644,7 @@ const en: Partial<Record<TranslationKey, string>> = {
 
   'feed.emptyTitle': 'Nothing here yet',
   'feed.emptyBody':
-    'No piece is up for rent yet. List the first one — it will show up here for everyone.',
+    'No piece is up for rent yet. List the first one: it will show up here for everyone.',
   'feed.emptyCta': 'List a piece',
   'feed.error': 'Could not load the listings.',
   'feed.rent': 'Rent',
@@ -831,7 +831,7 @@ const en: Partial<Record<TranslationKey, string>> = {
   'claim.answerPlaceholder': 'Your side of the story, for Rota.',
   'common.close': 'Close',
   'list.published': 'Listing submitted.',
-  'list.publishedReview': 'We’re checking that the photos and video show the piece. It appears in the feed as soon as that’s done — usually in under a minute.',
+  'list.publishedReview': 'We’re checking that the photos and video show the piece. It appears in the feed as soon as that’s done, usually in under a minute.',
   'list.seeCloset': 'See it in my closet',
   'moderation.state.pending': 'Being checked',
   'moderation.state.public': 'In the feed',
@@ -839,7 +839,7 @@ const en: Partial<Record<TranslationKey, string>> = {
   'moderation.state.blocked': 'Removed',
   'moderation.pendingHelp': 'We’re checking that the photos and video show the piece. This usually takes under a minute.',
   'moderation.reason.off_topic': 'The feed is for clothes and accessories, and here the piece you’re renting isn’t clearly visible. It stays visible on your profile.',
-  'moderation.reason.synthetic_suspected': 'This looks like a generated or heavily edited image. Show the real piece, filmed by you — ideally with Rota’s camera. Someone at Rota will check.',
+  'moderation.reason.synthetic_suspected': 'This looks like a generated or heavily edited image. Show the real piece, filmed by you, ideally with Rota’s camera. Someone at Rota will check.',
   'moderation.reason.not_original': 'This looks like a screenshot or a catalogue photo. Show the piece you own, photographed by you.',
   'moderation.reason.duplicate': 'This file already appears on another member’s listing. Someone at Rota will check.',
   'moderation.reason.unsafe': 'This content doesn’t follow the community rules. Someone at Rota will review it.',
@@ -849,7 +849,7 @@ const en: Partial<Record<TranslationKey, string>> = {
   'moderation.reason.other': 'This listing doesn’t appear in the feed.',
   'moderation.appeal': 'Appeal this decision',
   'moderation.appealTitle': 'Appeal',
-  'moderation.appealHelp': 'Tell us what your listing shows. A person at Rota — not an algorithm — reads every appeal.',
+  'moderation.appealHelp': 'Tell us what your listing shows. A person at Rota, not an algorithm, reads every appeal.',
   'moderation.appealLabel': 'Your message',
   'moderation.appealPlaceholder': 'e.g. It’s my dress, filmed at home on my phone.',
   'moderation.appealSend': 'Send',
@@ -1843,7 +1843,7 @@ export function useT() {
     [lang],
   );
 
-  const setLang = useCallback((next: Lang) => set({ lang: next }), [set]);
+  const setLang = useCallback((next: Lang) => set({ lang: next, langChosen: true }), [set]);
 
   return { t, lang, setLang };
 }

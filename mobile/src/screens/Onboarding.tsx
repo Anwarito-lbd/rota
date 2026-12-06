@@ -1,9 +1,7 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
-import { Linking, Pressable, TextInput, View } from 'react-native';
+import { Linking, Pressable, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { permissions, rules } from '../data/catalog';
-import { Image } from 'expo-image';
 import * as WebBrowser from 'expo-web-browser';
 import Svg, { Path } from 'react-native-svg';
 import { appleSignInAvailable, backendConfigured, useAuth } from '../lib/auth';
@@ -28,7 +26,7 @@ import {
   Txt,
 } from '../ui/kit';
 import { BusinessForm } from '../ui/BusinessForm';
-import { MediaSlot } from '../ui/MediaSlot';
+import { WardrobeHero } from '../ui/WardrobeHero';
 import { FadeIn, Logo, PressScale } from '../ui/motion';
 import { useT, type TranslationKey } from '../i18n';
 
@@ -70,9 +68,18 @@ function SocialButton({
 }
 
 /**
- * Welcome (Figma 01): app tile, brand lines, Apple (iOS) and Google sign-in,
- * e-mail sign-up, sign-in, and the legal links, over our hero photo.
+ * Welcome (Figma 01): the open wardrobe with the ROTA charm, brand lines, Apple (iOS) and
+ * Google sign-in, e-mail sign-up, sign-in, and the legal links.
  */
+/** Welcome headline: a plain heavy grotesque, no serif or italic. */
+const HEADLINE = {
+  fontFamily: FONT.headline,
+  fontSize: 42,
+  lineHeight: 44,
+  letterSpacing: -1.6,
+  color: OVER_INK,
+} as const;
+
 function Welcome() {
   const { set } = useStore();
   const { t } = useT();
@@ -101,36 +108,14 @@ function Welcome() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#0C0A0D' }}>
-      <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
-        <MediaSlot
-          id="ob-hero"
-          shape="rect"
-          tone="media"
-          placeholder="Photo d'accueil"
-          remoteUri="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=1200&q=80"
-        />
+      <View style={{ flex: 1, minHeight: 0, paddingTop: insets.top + 8, overflow: 'hidden' }}>
+        <WardrobeHero />
       </View>
-      <LinearGradient
-        colors={['rgba(12,10,13,0.35)', 'rgba(12,10,13,0.2)', 'rgba(12,10,13,0.88)', '#0C0A0D']}
-        locations={[0, 0.28, 0.62, 1]}
-        style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
-      />
-      <View style={{ flex: 1, minHeight: 0 }} />
       <FadeIn style={{ paddingHorizontal: 24, paddingBottom: insets.bottom + 18 }}>
-        <Image
-          source={require('../../assets/icon.png')}
-          accessibilityLabel="Rota"
-          style={{ width: 72, height: 72, borderRadius: 18 }}
-        />
-        <Txt size={13} weight="semi" color="#E2A9F1" style={{ marginTop: 14 }}>
-          {t('welcome.eyebrow')}
-        </Txt>
-        <Display brand size={46} color={OVER_INK} style={{ marginTop: 10 }}>
-          Wear it once.
-        </Display>
-        <Display size={46} color="#E2A9F1" italic>
-          Pass it on.
-        </Display>
+        <Text accessibilityRole="header">
+          <Text style={HEADLINE}>Wear it once.{'\n'}</Text>
+          <Text style={[HEADLINE, { color: '#E2A9F1' }]}>Pass it on.</Text>
+        </Text>
         <Txt size={15} color="rgba(247,242,248,0.78)" style={{ marginTop: 12 }}>
           {t('welcome.body')}
         </Txt>
@@ -889,6 +874,7 @@ function Perms() {
                   </Txt>
                 </View>
                 <PressScale
+                  hitSlop={{ top: 4, bottom: 4 }}
                   haptic="light"
                   accessibilityState={{ selected: on, disabled: on }}
                   onPress={() => {

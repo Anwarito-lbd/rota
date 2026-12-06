@@ -19,6 +19,7 @@ function FloatingBack({ onPress }: { onPress: () => void }) {
   const { t } = useT();
   return (
     <PressScale
+      hitSlop={2}
       onPress={onPress}
       accessibilityLabel={t('common.back')}
       style={{
@@ -234,6 +235,7 @@ function BlockedRow({ id, last }: { id: string; last: boolean }) {
         @{member?.username ?? '…'}
       </Txt>
       <PressScale
+        hitSlop={{ top: 5, bottom: 5 }}
         onPress={() => social.unblock(id)}
         style={{ paddingHorizontal: 14, minHeight: 34, borderRadius: 999, backgroundColor: c.surf2, justifyContent: 'center' }}
       >

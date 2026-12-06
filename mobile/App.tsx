@@ -3,6 +3,7 @@ import {
   InstrumentSerif_400Regular_Italic,
   useFonts,
 } from '@expo-google-fonts/instrument-serif';
+import { Archivo_800ExtraBold } from '@expo-google-fonts/archivo';
 import { StripeProvider } from '@stripe/stripe-react-native';
 import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
@@ -290,6 +291,8 @@ export default function App() {
     // UI text uses the system font (Figma tokens); the serif is brand-only.
     InstrumentSerif_400Regular,
     InstrumentSerif_400Regular_Italic,
+    // The welcome headline (a plain grotesque, not the serif).
+    Archivo_800ExtraBold,
   });
 
   if (!fontsLoaded) {

@@ -8,7 +8,7 @@
 --
 -- Now `tryon-token` asks the database first (tryon_token_allowed):
 --   · Pro, or a pass opened by spending one credit (30 min): 20 tokens / hour
---   · otherwise a small free allowance per day (0 at launch, see below)
+--   · otherwise a small free allowance per day (3; 0 once store purchases open)
 --   · and a ceiling for the whole service per day, a hard stop rather
 --     than a budget alert.
 -- ═════════════════════════════════════════════════════════════

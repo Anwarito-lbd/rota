@@ -277,6 +277,7 @@ export function Chip({
   const onFill = tone === 'plum' ? c.onplum : tone === 'ink' ? c.bg : c.onAccent;
   return (
     <Pressable
+      hitSlop={{ top: 3, bottom: 3 }}
       accessibilityRole="button"
       accessibilityState={{ selected: on }}
       onPress={onPress}

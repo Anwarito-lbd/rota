@@ -13,6 +13,7 @@ import {
   Platform,
   Pressable,
   View,
+  type Insets,
   type LayoutChangeEvent,
   type StyleProp,
   type ViewStyle,
@@ -71,7 +72,7 @@ export function PressScale({
   accessibilityLabel?: string;
   accessibilityRole?: 'button' | 'tab' | 'link' | 'image';
   accessibilityState?: { selected?: boolean; disabled?: boolean };
-  hitSlop?: number;
+  hitSlop?: number | Insets;
   disabled?: boolean;
 }) {
   const scale = useRef(new Animated.Value(1)).current;
@@ -259,6 +260,7 @@ export function Segmented<K extends string>({
         const active = it.key === value;
         return (
           <Pressable
+            hitSlop={{ top: 5, bottom: 5 }}
             key={it.key}
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}

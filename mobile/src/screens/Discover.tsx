@@ -89,6 +89,7 @@ function PostTile({ tile, width, delay }: { tile: Extract<Tile, { type: 'post' }
         <PressScale
           onPress={() => set({ saveTarget: { kind: 'post', id: p.id } })}
           accessibilityLabel={t('post.save')}
+          hitSlop={6}
           style={{
             width: 32,
             height: 32,
@@ -214,6 +215,7 @@ export function Discover() {
         <Display size={36}>{t('discover.title')}</Display>
         <View style={{ flexDirection: 'row', gap: 8, marginBottom: 4 }}>
           <PressScale
+            hitSlop={{ top: 4, bottom: 4 }}
             onPress={() => go('map')}
             accessibilityLabel={t('explore.map')}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, minHeight: 36, borderRadius: 99, backgroundColor: c.surf2 }}
@@ -224,6 +226,7 @@ export function Discover() {
             </Txt>
           </PressScale>
           <PressScale
+            hitSlop={{ top: 4, bottom: 4 }}
             onPress={() => set({ screen: 'boards', board: null })}
             accessibilityLabel={t('explore.boards')}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, minHeight: 36, borderRadius: 99, backgroundColor: c.surf2 }}
@@ -272,6 +275,7 @@ export function Discover() {
               const on = state.challenge === chip.id;
               return (
                 <PressScale
+                  hitSlop={{ top: 4, bottom: 4 }}
                   key={chip.id ?? 'all'}
                   haptic="light"
                   onPress={() => set({ challenge: chip.id })}
@@ -309,6 +313,7 @@ export function Discover() {
               </Display>
             </View>
             <PressScale
+              hitSlop={{ top: 1, bottom: 1 }}
               haptic="medium"
               onPress={() => go('compose')}
               style={{ paddingHorizontal: 16, minHeight: 42, borderRadius: 999, backgroundColor: c.onAccent, justifyContent: 'center' }}

@@ -209,6 +209,8 @@ export interface AppState {
   themeMode: ThemeMode;
   textLg: boolean;
   lang: Lang;
+  /** True once the member picked a language in Settings; until then the app follows the phone. */
+  langChosen: boolean;
 
   report: boolean;
   reportReason: number;

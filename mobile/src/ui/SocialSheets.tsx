@@ -137,6 +137,7 @@ export function CommentsSheet() {
           scaleTo={0.8}
           onPress={() => toggleLike(cm.id)}
           accessibilityLabel={t('post.like')}
+          hitSlop={6}
           style={{ alignItems: 'center', width: 32, paddingTop: 2 }}
         >
           <HeartIcon size={17} fill={cm.liked ? c.accent : 'none'} color={cm.liked ? c.accent : c.ink3} />
@@ -249,6 +250,7 @@ export function CommentsSheet() {
             style={{ flex: 1, ...ff('med'), fontSize: 15, color: c.ink, paddingVertical: 10 }}
           />
           <PressScale
+            hitSlop={3}
             onPress={send}
             disabled={!canSend}
             accessibilityLabel={t('comments.send')}

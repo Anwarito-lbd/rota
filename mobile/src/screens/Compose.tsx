@@ -324,7 +324,7 @@ export function Compose() {
               </View>
               <Pressable
                 accessibilityLabel={t('compose.removeTag')}
-                hitSlop={8}
+                hitSlop={11}
                 onPress={() => {
                   setMedia((cur) => cur.filter((_, j) => j !== i));
                   setTags((cur) => cur.filter((tg) => tg.mediaIndex !== i).map((tg) => (tg.mediaIndex > i ? { ...tg, mediaIndex: tg.mediaIndex - 1 } : tg)));
@@ -392,6 +392,7 @@ export function Compose() {
           const on = challengeId === chip.id;
           return (
             <PressScale
+              hitSlop={{ top: 4, bottom: 4 }}
               key={chip.id ?? 'none'}
               haptic="light"
               onPress={() => setChallengeId(chip.id)}

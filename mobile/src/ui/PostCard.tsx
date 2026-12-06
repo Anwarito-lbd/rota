@@ -160,6 +160,7 @@ export function TagPeek({ listing, onClose, top }: { listing: Listing; onClose: 
       </View>
       <View style={{ gap: 6 }}>
         <PressScale
+          hitSlop={{ top: 5, bottom: 5 }}
           haptic="light"
           onPress={() => set({ screen: 'detail', activeId: listing.id })}
           style={{ paddingHorizontal: 14, minHeight: 34, borderRadius: 999, backgroundColor: BRAND_LAVENDER, justifyContent: 'center' }}
@@ -170,6 +171,7 @@ export function TagPeek({ listing, onClose, top }: { listing: Listing; onClose: 
         </PressScale>
         <PressScale
           onPress={() => set({ screen: 'tryon', tryOnListingId: listing.id })}
+          hitSlop={{ top: 7, bottom: 7 }}
           style={{
             paddingHorizontal: 14,
             minHeight: 30,
@@ -410,6 +412,7 @@ export function PostCard({ post, height, distanceKm }: { post: Post; height: num
               haptic="light"
               onPress={() => social.toggleFollow(post.authorId)}
               accessibilityLabel={following ? t('post.following') : t('post.follow')}
+              hitSlop={{ top: 4, bottom: 11, left: 11, right: 11 }}
               style={{
                 marginTop: -11,
                 width: 22,

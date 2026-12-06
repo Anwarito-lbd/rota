@@ -299,6 +299,7 @@ export function TryOn() {
               </Txt>
             </View>
             <PressScale
+              hitSlop={{ top: 3, bottom: 3 }}
               onPress={() => {
                 // Came from this piece: go back to it instead of stacking it again.
                 const top = state.history[state.history.length - 1];

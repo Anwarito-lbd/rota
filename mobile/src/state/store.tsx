@@ -9,9 +9,26 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { getLocales } from 'expo-localization';
 import { useColorScheme } from 'react-native';
 import { defaultDates } from '../lib/dates';
 import { NAV_KEYS, type AppConfig, type AppState, type Lang, type MediaItem, type NavEntry, type Screen, type Theme, type ThemeMode } from './types';
+
+/**
+ * The phone's language, when Rota speaks it: French, English or Spanish.
+ * Any other language falls back to English.
+ */
+export function deviceLang(): Lang {
+  try {
+    for (const l of getLocales()) {
+      const code = (l.languageCode ?? '').toLowerCase();
+      if (code === 'fr' || code === 'en' || code === 'es') return code;
+    }
+  } catch {
+    // No locale information: use English.
+  }
+  return 'en';
+}
 
 const initialState: AppState = {
   screen: 'onboard',
@@ -88,7 +105,8 @@ const initialState: AppState = {
 
   themeMode: 'dark',
   textLg: false,
-  lang: 'fr',
+  lang: deviceLang(),
+  langChosen: false,
 
   report: false,
   reportReason: 0,
@@ -262,7 +280,11 @@ interface Store {
 
 const StoreContext = createContext<Store | null>(null);
 
-/** Language and appearance survive closing the app. */
+/**
+ * Language and appearance survive closing the app. The language is only
+ * kept when the member picked it in Settings; otherwise the app follows the
+ * phone's language each time it opens.
+ */
 const PREFS_KEY = 'rota.prefs.v1';
 
 export function StoreProvider({ children }: { children: ReactNode }) {
@@ -274,10 +296,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     AsyncStorage.getItem(PREFS_KEY)
       .then((raw) => {
-        const saved = raw ? (JSON.parse(raw) as { lang?: Lang; themeMode?: ThemeMode }) : {};
+        const saved = raw ? (JSON.parse(raw) as { lang?: Lang; langChosen?: boolean; themeMode?: ThemeMode }) : {};
+        const chosen = saved.langChosen === true && (saved.lang === 'fr' || saved.lang === 'en' || saved.lang === 'es');
         setState((s) => ({
           ...s,
-          ...(saved.lang === 'fr' || saved.lang === 'en' || saved.lang === 'es' ? { lang: saved.lang } : {}),
+          ...(chosen ? { lang: saved.lang as Lang, langChosen: true } : {}),
           ...(saved.themeMode === 'system' || saved.themeMode === 'light' || saved.themeMode === 'dark'
             ? { themeMode: saved.themeMode }
             : {}),
@@ -289,10 +312,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!prefsLoaded) return;
-    AsyncStorage.setItem(PREFS_KEY, JSON.stringify({ lang: state.lang, themeMode: state.themeMode })).catch(
-      () => undefined,
-    );
-  }, [prefsLoaded, state.lang, state.themeMode]);
+    AsyncStorage.setItem(
+      PREFS_KEY,
+      JSON.stringify({
+        ...(state.langChosen ? { lang: state.lang, langChosen: true } : {}),
+        themeMode: state.themeMode,
+      }),
+    ).catch(() => undefined);
+  }, [prefsLoaded, state.lang, state.langChosen, state.themeMode]);
 
   const set = useCallback((patch: Patch) => {
     setState((s) => navigate(s, typeof patch === 'function' ? patch(s) : patch));

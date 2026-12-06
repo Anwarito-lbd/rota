@@ -89,6 +89,7 @@ function Inbox() {
           const on = filter === key;
           return (
             <Pressable
+              hitSlop={{ top: 4, bottom: 4 }}
               key={key}
               accessibilityRole="button"
               accessibilityState={{ selected: on }}
@@ -269,6 +270,7 @@ function OfferCard({
       {status === 'pending' && !mine ? (
         <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
           <PressScale
+            hitSlop={{ top: 1, bottom: 1 }}
             onPress={() => onAnswer(false)}
             style={{ flex: 1, minHeight: 42, borderRadius: 999, borderWidth: 1, borderColor: c.line2, alignItems: 'center', justifyContent: 'center' }}
           >
@@ -277,6 +279,7 @@ function OfferCard({
             </Txt>
           </PressScale>
           <PressScale
+            hitSlop={{ top: 1, bottom: 1 }}
             haptic="light"
             onPress={() => onAnswer(true)}
             style={{ flex: 1, minHeight: 42, borderRadius: 999, backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' }}
@@ -472,7 +475,7 @@ function Conversation({ id }: { id: string }) {
           borderBottomColor: c.line,
         }}
       >
-        <PressScale onPress={() => back({ screen: 'messages', thread: null })} accessibilityLabel={t('common.back')} style={{ width: 40, height: 40, justifyContent: 'center' }}>
+        <PressScale hitSlop={2} onPress={() => back({ screen: 'messages', thread: null })} accessibilityLabel={t('common.back')} style={{ width: 40, height: 40, justifyContent: 'center' }}>
           <ChevronLeft color={c.ink} />
         </PressScale>
         <Pressable
@@ -496,6 +499,7 @@ function Conversation({ id }: { id: string }) {
         </Pressable>
         {th ? (
           <PressScale
+            hitSlop={2}
             accessibilityLabel={t('profile.report')}
             onPress={() => set({ socialReport: { kind: 'member', id: th.otherId, memberId: th.otherId } })}
             style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}

@@ -88,6 +88,7 @@ export function ff(weight: FontWeight = 'reg'): Pick<TextStyle, 'fontFamily' | '
 export const FONT = {
   serif: 'InstrumentSerif_400Regular',
   serifItalic: 'InstrumentSerif_400Regular_Italic',
+  headline: 'Archivo_800ExtraBold',
 } as const;
 
 /** Figma type roles (pt). */

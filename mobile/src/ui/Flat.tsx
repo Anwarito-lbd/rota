@@ -218,6 +218,7 @@ export function Pill({ label, onPress, tone = 'accent', disabled }: { label: str
   const color = tone === 'plum' ? c.plum : tone === 'muted' ? c.ink3 : c.accent;
   return (
     <Pressable
+      hitSlop={{ top: 4, bottom: 4 }}
       accessibilityRole={onPress ? 'button' : undefined}
       onPress={onPress}
       disabled={disabled || !onPress}

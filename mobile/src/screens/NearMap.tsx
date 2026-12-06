@@ -99,6 +99,7 @@ export function NearMapView({ embedded = false }: { embedded?: boolean }) {
         {embedded ? null : (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <PressScale
+            hitSlop={1}
             onPress={() => back('feed')}
             accessibilityLabel={t('common.back')}
             style={{ width: 42, height: 42, borderRadius: 99, backgroundColor: 'rgba(20,16,22,0.85)', alignItems: 'center', justifyContent: 'center' }}
@@ -114,6 +115,7 @@ export function NearMapView({ embedded = false }: { embedded?: boolean }) {
             </Txt>
           </View>
           <PressScale
+            hitSlop={1}
             onPress={locate}
             accessibilityLabel={t('feed.nearAllow')}
             style={{ width: 42, height: 42, borderRadius: 99, backgroundColor: 'rgba(20,16,22,0.85)', alignItems: 'center', justifyContent: 'center' }}
@@ -126,6 +128,7 @@ export function NearMapView({ embedded = false }: { embedded?: boolean }) {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flex: 1 }} contentContainerStyle={{ gap: 6 }}>
           {RADII.map((r) => (
             <PressScale
+              hitSlop={{ top: 5, bottom: 5 }}
               key={r}
               haptic="light"
               onPress={() => setRadius(r)}
@@ -145,6 +148,7 @@ export function NearMapView({ embedded = false }: { embedded?: boolean }) {
         </ScrollView>
         {embedded ? (
           <PressScale
+            hitSlop={4}
             onPress={locate}
             accessibilityLabel={t('feed.nearAllow')}
             style={{ width: 36, height: 36, borderRadius: 99, backgroundColor: 'rgba(20,16,22,0.85)', alignItems: 'center', justifyContent: 'center' }}

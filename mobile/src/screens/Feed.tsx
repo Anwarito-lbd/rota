@@ -326,6 +326,7 @@ export function Feed() {
           </View>
           <View style={{ width: 40 }}>
           <PressScale
+            hitSlop={2}
             onPress={() => go('activity')}
             accessibilityLabel={t('activity.title')}
             style={{
